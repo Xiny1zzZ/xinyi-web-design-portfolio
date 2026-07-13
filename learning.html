@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative HTML & CSS Showcase - Tan Xin Yi</title>
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+    <header>
+        <h1>My Learning Journey</h1>
+        <nav>
+            <a href="project.html">← Back to Projects</a>
+        </nav>
+    </header>
+    <main>
+    <div class="container">
+
+        <!-- ========== EXAMPLE 1: 3D FLIP CARDS ========== -->
+        <section class="section">
+            <h2 class="section-title">1. 3D Flip Cards (HTML Creative #1)</h2>
+
+            <div class="description">
+                <strong>What it does:</strong> Creates an interactive card that flips 180° when you hover over it,
+                revealing hidden content on the back. Perfect for portfolios, team pages, or product showcases.
+            </div>
+
+            <div class="demo-area">
+                <p style="text-align: center; margin-bottom: 1rem; color: #666;"><strong>👇 Hover over the card
+                        below!</strong></p>
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <p>Front Side<br>🎨</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>Back Side<br>✨</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="code-container">
+                <div class="code-block">
+                    <span class="code-label">BEFORE (Basic HTML)</span>
+                    <pre>
+                        <code>
+<span class="comment"><!-- Simple static card --></span>
+<span class="tag">&lt;div</span> <span class="attribute">class</span>=<span class="value">"card"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;p&gt;</span>Front Content<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+
+<span class="comment">/* Basic CSS */</span>
+<span class="selector">.card</span> {
+  <span class="property">width</span>: 200px;
+  <span class="property">height</span>: 200px;
+  <span class="property">background</span>: blue;
+}
+                    </code>
+                </pre>
+                </div>
+
+                <div class="code-block">
+                    <span class="code-label">AFTER (3D Flip Card)</span>
+                    <pre><code>
+<span class="comment"><!-- Nested structure for 3D effect --></span>
+<span class="tag">&lt;div</span> <span class="attribute">class</span>=<span class="value">"flip-card"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attribute">class</span>=<span class="value">"flip-card-inner"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attribute">class</span>=<span class="value">"flip-card-front"</span><span class="tag">&gt;</span>Front<span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attribute">class</span>=<span class="value">"flip-card-back"</span><span class="tag">&gt;</span>Back<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+
+<span class="comment">/* Key CSS properties */</span>
+<span class="selector">.flip-card</span> {
+  <span class="property">perspective</span>: 1000px; <span class="comment">/* Creates 3D space */</span>
+}
+<span class="selector">.flip-card-inner</span> {
+  <span class="property">transform-style</span>: preserve-3d;<main class="comment">/* Keeps children in 3D space (essential!) */</main>
+  <span class="property">transition</span>: transform 0.6s; <span class="comment"><br>/* Smoothly animates the flip over 0.6 seconds */</span>
+}
+<span class="selector">.flip-card:hover .flip-card-inner</span> {
+  <span class="property">transform</span>: rotateY(180deg);<span class="comment"><br
+>/* Rotates 180° around vertical Y-axis */</span>
+}
+                    </code></pre>
+                </div>
+            </div>
+
+            <div class="reflection">
+                <div class="reflection-title">📝 Reflection:</div>
+                <p><span class="challenge">Challenge:</span> Understanding how 3D transforms work in CSS was confusing
+                    at first. The card faces were both visible initially.</p>
+                <p><span class="solution">Solution:</span> Used <code>backface-visibility: hidden</code> to hide the
+                    back of each face, and <code>transform-style: preserve-3d</code> to maintain 3D space. The key was
+                    nesting divs properly.</p>
+                <p><span class="improvement">Improvement:</span> Could add click functionality for mobile devices since
+                    hover doesn't work on touch screens. Could also add animations for smoother transitions.</p>
+            </div>
+        </section>
+
+        <!-- ========== EXAMPLE 2: CSS-ONLY ACCORDION ========== -->
+        <section class="section">
+            <h2 class="section-title">2. Dropdown (HTML Creative #2)</h2>
+
+            <div class="description">
+                <strong>What it does:</strong> Creates an expandable/collapsible accordion menu using only HTML and CSS
+                (no JavaScript!). Uses the checkbox hack to toggle content visibility.
+            </div>
+
+            <div class="demo-area">
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <input type="checkbox" id="acc1">
+                        <label for="acc1" class="accordion-header">
+                            <span>HTML Basics</span>
+                            <span class="accordion-icon">▼</span>
+                        </label>
+                        <div class="accordion-content">
+                            <div class="accordion-content-inner">
+                                HTML is the foundation of web development. It structures content using elements like
+                                headings, paragraphs, and links.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <input type="checkbox" id="acc2">
+                        <label for="acc2" class="accordion-header">
+                            <span>CSS Styling</span>
+                            <span class="accordion-icon">▼</span>
+                        </label>
+                        <div class="accordion-content">
+                            <div class="accordion-content-inner">
+                                CSS controls the visual presentation of HTML elements. It handles colors, layouts,
+                                fonts, and animations.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="code-container">
+                <div class="code-block">
+                    <span class="code-label">BEFORE (Basic List)</span>
+                    <pre><code>
+<span class="comment"><!-- Static list with no interactivity --></span>
+<span class="tag">&lt;div</span> <span class="attribute">class</span>=<span class="value">"list"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;h3&gt;</span>Title 1<span class="tag">&lt;/h3&gt;</span>
+  <span class="tag">&lt;p&gt;</span>Content always visible<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;h3&gt;</span>Title 2<span class="tag">&lt;/h3&gt;</span>
+  <span class="tag">&lt;p&gt;</span>Content always visible<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+
+<span class="comment">/* Basic styling */</span>
+<span class="selector">.list h3</span> {
+  <span class="property">color</span>: blue;
+}
+                    </code></pre>
+                </div>
+
+                <div class="code-block">
+                    <span class="code-label">AFTER (Interactive Accordion)</span>
+                    <pre><code>
+<span class="comment"><!-- Checkbox hack for CSS-only toggle --></span>
+<span class="tag">&lt;div</span> <span class="attribute">class</span>=<span class="value">"accordion-item"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attribute">type</span>=<span class="value">"checkbox"</span> <span class="attribute">id</span>=<span class="value">"acc1"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;label</span> <span class="attribute">for</span>=<span class="value">"acc1"</span><span class="tag">&gt;</span>Title<span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attribute">class</span>=<span class="value">"accordion-content"</span><span class="tag">&gt;</span>
+    Content
+  <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+
+<span class="comment">/* CSS magic - hide checkbox, use it to toggle */</span>
+<span class="selector">input[type="checkbox"]</span> {
+  <span class="property">display</span>: none;
+}
+<span class="selector">.accordion-content</span> {
+  <span class="property">max-height</span>: 0; <span class="comment">/* Hidden by default */</span>
+  <span class="property">transition</span>: max-height 0.3s;
+}
+<span class="selector">input:checked ~ .accordion-content</span> {
+  <span class="property">max-height</span>: 500px; <span class="comment">/* Show when checked */</span>
+}
+                    </code></pre>
+                </div>
+            </div>
+
+            <div class="reflection">
+                <div class="reflection-title">📝 Reflection:</div>
+                <p><span class="challenge">Challenge:</span> Making it work without JavaScript seemed impossible at
+                    first. The checkbox needed to control a sibling element.</p>
+                <p><span class="solution">Solution:</span> Used the CSS sibling selector (<code>~</code>) to target
+                    elements after the checkbox. The <code>:checked</code> pseudo-class detects when checkbox is
+                    clicked. Hidden the checkbox with <code>display: none</code> but kept it functional.</p>
+                <p><span class="improvement">Improvement:</span> Could add smooth height transitions by using JavaScript
+                    to calculate actual content height, or add icons that rotate when opened.</p>
+            </div>
+        </section>
+
+        <!-- ========== EXAMPLE 3: GLASSMORPHISM EFFECT ========== -->
+        <section class="section">
+            <h2 class="section-title">3. Glassmorphism Card (HTML Creative #3)</h2>
+
+            <div class="description">
+                <strong>What it does:</strong> Creates a modern "frosted glass" effect using backdrop-filter. Popular in
+                modern UI design (iOS, Windows 11). The background blurs through the semi-transparent card.
+            </div>
+
+            <div class="demo-area">
+                <div class="glass-container">
+                    <div class="glass-card">
+                        <h3>Glassmorphism</h3>
+                        <p>This card has a frosted glass effect with a blurred background. Notice how the gradient
+                            behind shows through!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="code-container">
+                <div class="code-block">
+                    <span class="code-label">BEFORE (Solid Card)</span>
+                    <pre><code>
+<span class="comment"><!-- Simple opaque card --></span>
+<span class="tag">&lt;div</span> <span class="attribute">class</span>=<span class="value">"card"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;h3&gt;</span>Title<span class="tag">&lt;/h3&gt;</span>
+  <span class="tag">&lt;p&gt;</span>Content<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+
+<span class="comment">/* Solid background */</span>
+<span class="selector">.card</span> {
+  <span class="property">background</span>: white;
+  <span class="property">padding</span>: 2rem;
+  <span class="property">border-radius</span>: 10px;
+  <span class="property">box-shadow</span>: 0 2px 5px rgba(0,0,0,0.1);
+}
+                    </code></pre>
+                </div>
+
+                <div class="code-block">
+                    <span class="code-label">AFTER (Glassmorphism)</span>
+                    <pre> <code>
+<span class="comment"><!-- Same HTML structure --></span>
+<span class="tag">&lt;div</span> <span class="attribute">class</span>=<span class="value">"glass-card"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;h3&gt;</span>Title<span class="tag">&lt;/h3&gt;</span>
+  <span class="tag">&lt;p&gt;</span>Content<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+
+<span class="comment">/* Glass effect CSS */</span>
+<span class="selector">.glass-card</span> {
+  <span class="property">background</span>: rgba(255,255,255,0.15);<span class="comment"><br>/* Semi-transparent white (15% opacity)*/</span>
+  <span class="property">backdrop-filter</span>: blur(10px); <span class="comment"><br>/* Key! , Blurs everything BEHIND the element*/</span>
+  <span class="property">border</span>: 1px solid rgba(255,255,255,0.2);<span class="comment"><br>/* Subtle white border (20% opacity)*/</span>
+  <span class="property">box-shadow</span>: 0 8px 32px rgba(0,0,0,0.1);<span class="comment"><br>/* Soft shadow (0px right, 8px down, 32px blur, 10% opacity)*/  </span>
+  <span class="property">border-radius</span>: 15px;
+  <span class="property">padding</span>: 2rem;
+}
+                    </code></pre>
+                </div>
+            </div>
+
+            <div class="reflection">
+                <div class="reflection-title">📝 Reflection:</div>
+                <p><span class="challenge">Challenge:</span> The <code>backdrop-filter</code> property doesn't work in
+                    all browsers (older Firefox versions). Also, finding the right balance of transparency was tricky.
+                </p>
+                <p><span class="solution">Solution:</span> Used <code>rgba()</code> colors with low alpha values (0.15)
+                    for subtle transparency. Combined with <code>backdrop-filter: blur(10px)</code> to create the
+                    frosted effect. Added a subtle border for definition.</p>
+                <p><span class="improvement">Improvement:</span> Could add fallback styles for browsers that don't
+                    support backdrop-filter. Could also add hover effects or animations to make it more interactive.</p>
+            </div>
+        </section>
+
+        <!-- ========== CSS EXAMPLE 1: GRADIENT BACKGROUNDS ========== -->
+        <section class="section">
+            <h2 class="section-title">4. Gradient Backgrounds (CSS Creative #1)</h2>
+
+            <div class="description">
+                <strong>What it does:</strong> Creates smooth color transitions using CSS gradients instead of solid
+                colors. Makes designs more vibrant and modern.
+            </div>
+
+            <div class="demo-area example4">
+                <div class="before-background">
+                    Solid Color
+                </div>
+                <div class="after-background">
+                  Gradient
+                </div>
+            </div>
+
+            <div class="code-container">
+                <div class="code-block">
+                    <span class="code-label">BEFORE (Solid Color)</span>
+                    <pre><code>
+<span class="comment">/* Simple solid background */</span>
+<span class="selector">.box</span> {
+  <span class="property">background</span>: #3498db;
+  <span class="property">width</span>: 200px;
+  <span class="property">height</span>: 200px;
+}
+
+<span class="comment">/* Limited visual interest */</span>
+                    </code></pre>
+                </div>
+
+                <div class="code-block">
+                    <span class="code-label">AFTER (Gradient)</span>
+                    <pre><code>
+<span class="comment">/* Linear gradient from top-left to bottom-right */</span>
+<span class="selector">.box</span> {
+  <span class="property">background</span>: linear-gradient(
+    135deg,               <span class="comment">/* Diagonal angle */</span>
+    #667eea 0%,          <span class="comment">/* Start color */</span>
+    #764ba2 100%         <span class="comment">/* End color */</span>
+  );
+  <span class="property">width</span>: 200px;
+  <span class="property">height</span>: 200px;
+}
+
+<span class="comment">/* Can also use radial-gradient for circular effects */</span>
+                    </code></pre>
+                </div>
+            </div>
+
+            <div class="reflection">
+                <div class="reflection-title">📝 Reflection:</div>
+                <p><span class="challenge">Challenge:</span> Choosing color combinations that look good together. Too
+                    many colors or wrong angles can make it look messy.</p>
+                <p><span class="solution">Solution:</span> Used online gradient generators (like uigradients.com) for
+                    inspiration. Stuck to 2-3 colors maximum. Used 135deg for natural diagonal flow.</p>
+                <p><span class="improvement">Improvement:</span> Could add animated gradients using CSS animations, or
+                    use multiple gradient layers for more complex effects.</p>
+            </div>
+        </section>
+
+        <!-- ========== CSS EXAMPLE 2: FLEXBOX LAYOUTS ========== -->
+        <section class="section">
+            <h2 class="section-title">5. Flexbox Layouts (CSS Creative #2)</h2>
+
+            <div class="description">
+                <strong>What it does:</strong> Uses Flexbox to create responsive layouts that automatically adjust to
+                different screen sizes. Much easier than old float-based layouts.
+            </div>
+
+            <div class="demo-area">
+                <div class="flexbox">
+                    <div class="flex1">1</div>
+                    <div class="flex2">2</div>
+                    <div class="flex3">3</div>
+                </div>
+                <p style="text-align: center; margin-top: 1rem; color: #666;">↑ These boxes automatically space
+                    themselves evenly!</p>
+            </div>
+
+            <div class="code-container">
+                <div class="code-block">
+                    <span class="code-label">BEFORE (Float Layout)</span>
+                    <pre> <code>
+<span class="comment">/* Old way - complicated and fragile */</span>
+<span class="selector">.container</span> {
+  <span class="property">width</span>: 100%;
+}
+<span class="selector">.box</span> {
+  <span class="property">float</span>: left;
+  <span class="property">width</span>: 33.33%;
+  <span class="property">margin-right</span>: 1rem;
+}
+<span class="selector">.container::after</span> {
+  <span class="property">content</span>: "";
+  <span class="property">clear</span>: both;  <span class="comment">/* Need clearfix! */</span>
+  <span class="property">display</span>: table;
+}
+                    </code></pre>
+                </div>
+
+                <div class="code-block">
+                    <span class="code-label">AFTER (Flexbox)</span>
+                    <pre><code>
+<span class="comment">/* Modern way - clean and responsive */</span>
+<span class="selector">.container</span> {
+  <span class="property">display</span>: flex;           <span class="comment">/* Enable flexbox */</span>
+  <span class="property">gap</span>: 1rem;              <span class="comment">/* Space between items */</span>
+  <span class="property">justify-content</span>: center; <span class="comment">/* Horizontal align */</span>
+  <span class="property">align-items</span>: center;    <span class="comment">/* Vertical align */</span>
+  <span class="property">flex-wrap</span>: wrap;       <span class="comment">/* Wrap on small screens */</span>
+}
+
+<span class="comment">/* No need for clearfix or complex calculations! */</span>
+                    </code></pre>
+                </div>
+            </div>
+
+            <div class="reflection">
+                <div class="reflection-title">📝 Reflection:</div>
+                <p><span class="challenge">Challenge:</span> Understanding the difference between
+                    <code>justify-content</code> (horizontal) and <code>align-items</code> (vertical) was confusing
+                    initially.
+                </p>
+                <p><span class="solution">Solution:</span> Practiced with simple examples and used browser DevTools to
+                    visualize the flex container. The <code>gap</code> property is much cleaner than using margins.</p>
+                <p><span class="improvement">Improvement:</span> Could combine with CSS Grid for more complex 2D
+                    layouts. Could also use <code>flex-grow</code> and <code>flex-shrink</code> for more control over
+                    item sizing.</p>
+            </div>
+        </section>
+
+        <!-- ========== CSS EXAMPLE 6: CSS ANIMATIONS ========== -->
+        <section class="section">
+            <h2 class="section-title">6. CSS Animations & Transitions (CSS Creative #3)</h2>
+
+            <div class="description">
+                <strong>What it does:</strong> Adds smooth, eye-catching animations without JavaScript. Makes websites
+                feel more alive and professional.
+            </div>
+
+            <div class="demo-area">
+                <div class="exp6">
+                    <div class="square">Static</div>
+                    <div class="animationsquare">Animated</div>
+                </div>
+                <p class="textflex">↑ The blue box bounces continuously!</p>
+            </div>
+
+
+
+            <div class="code-container">
+                <div class="code-block">
+                    <span class="code-label">BEFORE (Static)</span>
+                    <pre><code>
+<span class="comment">/* No movement or interaction */</span>
+<span class="selector">.box</span> {
+  <span class="property">width</span>: 100px;
+  <span class="property">height</span>: 100px;
+  <span class="property">background</span>: #3498db;
+  <span class="property">border-radius</span>: 10px;
+}
+
+<span class="comment">/* Feels lifeless and boring */</span>
+                    </code></pre>
+                </div>
+
+                <div class="code-block">
+                    <span class="code-label">AFTER (Animated)</span>
+                    <pre><code>
+<span class="comment">/* Define animation keyframes */</span>
+<span class="selector">@keyframes bounce</span> {
+  <span class="property">0%, 100%</span> { 
+    <span class="property">transform</span>: translateY(0); 
+  }
+  <span class="property">50%</span> { 
+    <span class="property">transform</span>: translateY(-20px); 
+  }
+}
+
+<span class="comment">/* Apply animation to element */</span>
+<span class="selector">.box</span> {
+  <span class="property">animation</span>: bounce 1s infinite;
+  <span class="comment">/* name duration repeat */</span>
+  <span class="property">transition</span>: all 0.3s ease;
+}
+                    </code></pre>
+                </div>
+            </div>
+
+            <div class="reflection">
+                <div class="reflection-title">📝 Reflection:</div>
+                <p><span class="challenge">Challenge:</span> Understanding the timing functions (ease, ease-in,
+                    ease-out) and when to use animations vs transitions.</p>
+                <p><span class="solution">Solution:</span> Transitions are for state changes (hover, focus), animations
+                    are for continuous or complex movements. Used @keyframes for custom animation sequences. Kept
+                    animations subtle to avoid annoying users.</p>
+                <p><span class="improvement">Improvement:</span> Could add <code>prefers-reduced-motion</code> media
+                    query to respect user preferences for reduced animations. Could create more complex multi-step
+                    animations.</p>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 Tan Xin Yi</p>
+    </footer>
+</body>
+</html>

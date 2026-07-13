@@ -1,0 +1,622 @@
+/* ----------- General Page Styling ----------- */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f9e5b1;
+    /* baby yellow */
+    color: #bf7c1f;
+    /* warm brown text */
+    margin: 0;
+    padding: 0;
+}
+
+/* ----------- Header ----------- */
+header {
+    background-color: #a06a33;
+    /* warm brown */
+    color: #fff8dc;
+    text-align: center;
+    padding: 1rem;
+}
+
+header h1 {
+    margin: 0.5rem 0;
+}
+
+nav a {
+    color: #fff8dc;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    margin: 0 10px;
+    border-radius: 5px;
+    transition: background 0.3s
+}
+
+nav a:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ----------- Home Page ----------- */
+main.home {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 85vh;   /* ✔ 改成最小高度，不会挤坏布局 */
+    padding: 2rem 1rem; /* ✔ 加 padding 更安全 */
+    gap: 2rem;
+}
+
+
+.container-profile {
+    display: flex;
+    justify-content: center;
+}
+
+.container-social-media {
+    display: flex;
+    justify-content: center;
+}
+
+.intro {
+    background-color: #fff3cd;
+    padding: 1.0rem 3rem;
+    border-radius: 10px;
+    box-shadow: 2px 2px 10px rgba(80, 40, 0, 0.2);
+    text-align: center;
+}
+
+.bio {
+    border-top: 0.5px solid #f0d89e;
+    line-height: 1.0;
+    text-align: center;
+    max-width: 500px;
+    color: #8b5e1f;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+
+
+}
+
+.social-media .fa-brands,
+.intro .fab {
+    text-decoration: none;
+    background-color: #fff3cd;
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    box-shadow: 2px 2px 10px rgba(80, 40, 0, 0.2);
+    text-align: center;
+    font-size: 2rem;
+    margin: 0 1rem;
+    color: #bf7c1f;
+    transition: color 0.3s;
+}
+
+.social-media .fa-brands:hover,
+.intro .fab:hover {
+    color: #a06a33;
+    transform: scale(1.02);
+
+}
+
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    /* keeps image proportionate */
+    border-radius: 50%;
+    /* makes it a circle */
+    border: 4px solid #a06a33;
+    /* warm brown border */
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 10px rgba(160, 106, 51, 0.3);
+}
+
+
+.intro a {
+    color: #bf7c1f;
+    text-decoration: none;
+}
+
+.intro a:hover {
+    text-decoration: underline;
+}
+
+/* ----------- Projects Page ----------- */
+main.projects {
+    padding: 2rem;
+}
+
+.container-intro {
+    display: flex;
+    justify-content: center;
+}
+
+.project {
+    background-color: #fff3cd;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin: 1rem auto;
+    width: 80%;
+    box-shadow: 2px 2px 10px rgba(80, 40, 0, 0.2);
+    text-align: center;
+}
+
+.no-style-link
+{
+  color: inherit;
+  text-decoration: none; 
+}
+
+.thumbnail {
+    width: 100%;
+    height: 150px;
+    background-color: #d7b98e;
+    color: #4b2e05;
+    font-weight: bold;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+.clickable-thumbnail {
+    width: 30%;
+    height: 150px;
+    background-color: #d7b98e;
+    color: #4b2e05;
+    font-weight: bold;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    margin-left: 35%;
+}
+
+.project-image {
+    width: 100%;
+    height: 150px;
+    border-radius: 6px;
+}
+
+/* ----------- Footer ----------- */
+footer {
+    text-align: center;
+    background-color: #a06a33;
+    color: #fff8dc;
+    padding: 0.8rem;
+    margin-top: 2rem;
+}
+
+/* ---------- Project clickable ---------- */
+.clickable {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.clickable:hover {
+    transform: scale(1.02);
+}
+
+/* ---------- Learning Page ---------- */
+.learning {
+    padding: 2rem;
+}
+
+.learning h2,
+.learning h3 {
+    text-align: center;
+    color: #a06a33;
+}
+
+nav a {
+    color: #fff8dc;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    margin: 0 10px;
+    border-radius: 5px;
+    transition: background 0.3s
+}
+
+nav a:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+
+
+.intro-text {
+    text-align: center;
+    color: #a06a33;
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+}
+
+/* ========== SECTION STYLING ========== */
+.section {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+    color: #bf7c1f;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    border-bottom: 3px solid #f9e5b1;
+    padding-bottom: 0.5rem;
+}
+
+.description {
+    color: #666;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: #fff9e6;
+    border-left: 4px solid #bf7c1f;
+    border-radius: 5px;
+}
+
+.code-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.code-block {
+    background: #2d2d2d;
+    color: #f8f8f2;
+    padding: 1.5rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    position: relative;
+}
+
+.code-label {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: #bf7c1f;
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.code-block code {
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.comment {
+    color: #6a9955;
+}
+
+.tag {
+    color: #569cd6;
+}
+
+.attribute {
+    color: #9cdcfe;
+}
+
+.value {
+    color: #ce9178;
+}
+
+.selector {
+    color: #d7ba7d;
+}
+
+.property {
+    color: #9cdcfe;
+}
+
+.reflection {
+    background: #e8f5e9;
+    border-left: 4px solid #4caf50;
+    padding: 1rem;
+    margin-top: 1.5rem;
+    border-radius: 5px;
+}
+
+.reflection-title {
+    color: #2e7d32;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.challenge {
+    color: #d32f2f;
+    font-weight: bold;
+}
+
+.solution {
+    color: #1976d2;
+    font-weight: bold;
+}
+
+.improvement {
+    color: #f57c00;
+    font-weight: bold;
+}
+
+/* ========== CREATIVE EXAMPLE 1: FLIP CARDS ========== */
+.demo-area {
+    margin: 2rem 0;
+    padding: 2rem;
+    background: #f5f5f5;
+    border-radius: 10px;
+}
+
+.flip-card {
+    background-color: transparent;
+    width: 200px;
+    height: 200px;
+    perspective: 1000px;
+    margin: 0 auto;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.flip-card-front {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.flip-card-back {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    transform: rotateY(180deg);
+}
+
+/* ========== CREATIVE EXAMPLE 2: ACCORDION ========== */
+.accordion {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.accordion-item {
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.accordion-header {
+    background: #bf7c1f;
+    color: white;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s;
+}
+
+.accordion-header:hover {
+    background: #a06a33;
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    background: white;
+}
+
+.accordion-content-inner {
+    padding: 1.5rem;
+    color: #666;
+}
+
+.accordion-item input[type="checkbox"] {
+    display: none;
+}
+
+.accordion-item input[type="checkbox"]:checked~.accordion-content {
+    max-height: 500px;
+}
+
+.accordion-icon {
+    transition: transform 0.3s;
+}
+
+.accordion-item input[type="checkbox"]:checked~.accordion-header .accordion-icon {
+    transform: rotate(180deg);
+}
+
+/* ========== CREATIVE EXAMPLE 3: GLASSMORPHISM CARD ========== */
+.glass-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+    padding: 2rem;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    color: white;
+    max-width: 400px;
+}
+
+.glass-card h3 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+/* ========== CREATIVE EXAMPLE 4: Gradient Backgrounds ========== */
+
+.example4{
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 1rem;
+}
+
+.before-background{
+    height: 150px;
+    background: #3498db;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+}
+
+.after-background{
+    height: 150px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+}
+
+/*========== CREATIVE EXAMPLE 5:flex box ========== */
+.flexbox {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.flex1 {
+    width: 100px;
+    height: 100px;
+    background: #e74c3c;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+}
+
+.flex2 {
+    width: 100px;
+    height: 100px;
+    background: #3498db;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+}
+
+.flex3 {
+    width: 100px;
+    height: 100px;
+    background: #2ecc71;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+}
+
+.textflex {
+    text-align: center;
+    margin-top: 1rem;
+    color: #666;
+}
+
+/*========== CREATIVE EXAMPLE 6:Animations & Transitions ========== */
+
+.exp6{
+    display: flex; gap: 2rem; justify-content: center; align-items: center;
+}
+.square {
+    width: 100px;
+    height: 100px;
+    background: #e74c3c;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+}
+
+.animationsquare {
+    width: 100px;
+    height: 100px;
+    background: #3498db;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    animation: bounce 1s infinite;
+    cursor: pointer;
+
+}
+@media (max-width: 768px) {
+    .code-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
